@@ -1,0 +1,82 @@
+#include <stdio.h>      // For input and output functions
+#include <stdlib.h>     // For system functions like exit()
+#include <string.h>     // For string functions like strcpy()
+#include <windows.h>    // For color and sleep (Windows only)
+
+#define MAX 100                  // Maximum number of accounts
+#define MAX_TRANSACTIONS 100     // Maximum transactions per account
+
+/* ================= STRUCTURE ================= */
+
+// Structure to store account details
+struct Account {
+    int accountNo;                     // Account number
+    char name[50];                     // Account holder name
+    int encryptedPin;                  // Encrypted PIN
+    float balance;                     // Current balance
+
+    float loanAmount;                  // Loan principal
+    float loanTotal;                   // Total payable loan
+    float mutualFundInvestment;        // Investment amount
+
+    char transactions[MAX_TRANSACTIONS][100]; // Transaction history
+    int transactionCount;              // Number of transactions
+};
+
+// Array to store all accounts
+struct Account accounts[MAX];
+int totalAccounts = 0;   // Keeps track of total accounts
+
+/* ================= ENCRYPTION FUNCTION ================= */
+
+// Encrypts and decrypts PIN using XOR operator
+int encryptDecrypt(int pin) {
+    int key = 5678;      // Secret key
+    return pin ^ key;    // XOR operation
+}
+
+/* ================= FIND ACCOUNT ================= */
+
+// Searches account by account number
+int findAccount(int accNo) {
+    for (int i = 0; i < totalAccounts; i++) {
+        if (accounts[i].accountNo == accNo)
+            return i;    // Return index if found
+    }
+    return -1;           // Return -1 if not found
+}
+
+/* ================= DEPOSIT FUNCTION ================= */
+
+// Adds money to user account
+void deposit(int index) {
+    float amount;
+    printf("Enter amount: ");
+    scanf("%f", &amount);
+
+    accounts[index].balance += amount;  // Increase balance
+    printf("Deposit Successful!\n");
+}
+
+/* ================= WITHDRAW FUNCTION ================= */
+
+// Withdraws money from account
+void withdraw(int index) {
+    float amount;
+    printf("Enter amount: ");
+    scanf("%f", &amount);
+
+    if (amount > accounts[index].balance) {
+        printf("Insufficient Balance!\n");
+    } else {
+        accounts[index].balance -= amount;  // Deduct balance
+        printf("Withdrawal Successful!\n");
+    }
+}
+
+/* ================= MAIN FUNCTION ================= */
+
+int main() {
+    printf("Bank Management System Started...\n");
+    return 0;
+}
